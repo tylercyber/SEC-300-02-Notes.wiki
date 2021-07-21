@@ -1,0 +1,13 @@
+Useful commands: 
+
+useradd -m -d /home/*username* -k /etc/skel/ -s /bin/bash: Allows you to configure a user with a skeleton directory and a shell. Also includes the default pathing for the user
+
+chmod 700 *username*: A useful command which restricts the user's ability to read directories
+
+chage -l *username*: Allows you to see the password expiration period, account inactive date, password warnings and other valuable information relating to the credentials of users. 
+
+chage -E *xxxx-xx-xx*(date)*username*: Allows you to set the expiration date of the account
+
+chage -M *xxxx-xx-xx**username*: Allows you to set the date when the password for the selected account will expire
+
+
