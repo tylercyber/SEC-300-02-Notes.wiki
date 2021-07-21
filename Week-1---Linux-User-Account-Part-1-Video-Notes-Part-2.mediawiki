@@ -1,0 +1,57 @@
+Useful Commands/Practices for Hardening:
+
+It is useful to employ the use of a banner which states to the viewing user that their account information has been logged by the system. (You can input your custom banner at /etc/issue.net, this will allow the banner to show up whenever a user makes a ssh connection to the system.) Also in order for this to work you have to edit the banner parameter located within /etc/ssh/sshd_conifg. Simply uncomment the banner parameter and input /etc/issue.net. Also reload the ssh service with /etc/init.d/ssh reload. 
+
+Important note: before doing anything related to pam, create a backup just in case something goes wrong with the configuration process of pam. 
+
+The pam password configuration file can be found at /etc/pam.d/common-password, within the file you should see pwquality tags, which indicate that the pam package was installed correctly. 
+
+minLen: syntax used to state the minimum length of the password itself 
+maxrepeat: used to limit the amount of repeating characters within any given password
+ucredit: Specifies how many characters must be upper case
+1credit: Specifies how many characters must be lower case
+dcredit: must be at least X digit in password
+ocredit: must have at least X special character(s) within password
+gecoscheck: Looks in the password file for anything malicious
+reject_username: rejects the use of the username in the password
+enforce_for_root: The above configuration also is applied to root
+
+Remember to utilize tail /var/log/auth.log to troubleshoot syntax errors within the /etc/pam.d/common-password
+
+In order to modify the tally pam section, nano into /etc/pam.d/common-auth
+
+Account lockout parameters should be included at the top of the other parameters.
+
+auth required: This module has to be succesful before the file looks at the other auth parameters
+pam_tally2.so onerr=fail deny=5: After five failed login attempts, the account will then be locked 
+unlock_time: Specify the amount of time needed for the account to be unlocked again, will greatly impede a brute force attack if the parameter is set high enough
+
+pam_tally2 -u *username*: This command can be used to see the amount of login failures, when the last one occurred and where the login was tried from. 
+pam_tally2 -u *username* --reset: Allows for the tally to be cleared on the designated user.
+
+TCP Wrapper Section: 
+
+Config file is located at /etc/hosts.allow and /etc/hosts.deny
+
+*IMPORTANT NOTE* Be sure to consider what apps are using a TCP wrap, because if their are conflicting configurations then services may be shut down, also make configurations to hosts.allow first, DO NOT configure hosts.deny before allow!!!
+
+ALL: PARANOID : The TCP wrapper will do a reverse lookup on the ip address, if the domain name does not match the record then the connection will be dropped. 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
