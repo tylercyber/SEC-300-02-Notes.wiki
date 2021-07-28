@@ -1,0 +1,51 @@
+Sudoer Section Notes:
+
+Defaults env_reset : When a user runs the sudo command, will change their environment based on the perimeters in /etc/sudoers.
+Defaults insults : Just a funny option for when a user types a bad password, a insult will be displayed to the loser.
+
+Host Alias: Allows the user to specify a list of hosts. (Hosts must be separated with a comma) 
+
+User Alias: Allows the individual to specify a list of user accounts and allows you to put them into groups with specific permissions
+
+Cmnd Alias: This portion allows the individual to configure which commands will be able to be used by certain groups/users. (For example: APACHE = bin/systemctl start apache2, /bin/systemctl restart apache2, /bin/systemctl stop apache2) 
+
+At the bottom of the sudo page their should be a section for directives, this allows users to assign the permissions defined in the config file to specific users. (For example WEBADMIN SYS300 = NOPASSWD: APACHE) This means that any user within the WEBADMIN group on the host SYS300 will be able to utilize the apache commands without inputting a password because they belong to the web admin group. 
+
+UFW Config Section: 
+
+ufw status : lets you see whether or not UFW is active and running
+ufw default deny incoming : lets you deny all incoming traffic in the default ruleset
+ufw allow 22 : Allows port 22 in ipv4 and ipv6
+ufw allow http: Allows port 80 in ipv5 and ipv6
+ufw deny from {ip-address-here} to any: Allows you to deny an ip address 
+
+Fail2Ban Section: (Allows restrictions for SSH queries, specifically fights against bruteforce attacks)
+(Config file located at /etc/fail2ban/jail.conf)
+
+Ignoreip: Allows the user to specify which ips to ignore whenever a SSH connection is initiated, if it matches one of the ips on this list then the connection is dropped
+
+bantime: As the name suggests it defines the amount of time for bans on malicious IP addresses
+
+MaxRetry: Amount of retries allowed to login to the ssh server, once it's limit has been reached the IP address will be banned
+
+/etc/shadow: Where passwords as stored for ALL users
+
+USEFUL SECURITY SEARCH COMMANDS: !!!!! ( Remember these !!!!) 
+
+awk -F: ' ( $2 == "" ) { print } ' /etc/shadow: Extremely useful command which allows you to find accounts which require no password in order to login, nothing should return upon entering this command. If there is a return entry, then someone may have compromised the system
+
+awk -F: ' ( $3 == "0" ) { pinrt } ' /etc/passwd : allows the user to see if any user besides root has the id of 0, if any other user has this ID besides root that is a security flaw. The ID 0 allows them to preform system administrator tasks, only root should be allowed to do this. 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
