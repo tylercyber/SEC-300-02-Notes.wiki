@@ -1,0 +1,39 @@
+Week 3 - Windows Hardening Notes
+
+Password Policy/Account Lockout Policy Configuration:
+
+Both of these policies can be edited within the local security policy application, which allow the user to specify password complexities, when a user must change their password, the maximum and minimum password age, how much time will occur between account lockouts, the account lockout threshold etc. (Important note: the explain tab on all of these security controls will explain the function of each control!!)
+
+Audit Policy Configuration:
+(Some very powerful audit controls which will alert the administrator when certain processes are started/ended, account management, logon events, policy changes, privilege use, system events)
+
+Security Options Configuration: 
+
+The account rename configuration allows you to rename the default administrator and guest account names, which will actually help protect against automated attacks. For example if there was a automated attack which attempted to search for the default administrator account it would be unable to find it because it was effectively renamed. (Make it something that doesn't really stand out like : main user or administer) 
+
+Interactive logon: Message banner Configuration
+
+This allows the user to create a custom banner which will show up upon startup of the machine itself. It will display the custom security warning to the user prior to any login prompt. (Useful to deter people which may have accidentally stumbled upon your system). This banner will appear after a restart of the system
+
+Ransomware Protection: 
+
+Windows Defender offers some impressive security controls with regards to ransomware attacks. This can be directly accessed in the settings page under the virus and threat protection section. By opening the controlled folder access control page we can manage with folders will be protected against ransomware scripts. By default windows enables ransomware protection on the documents folder if the control is enabled, which is incredibly useful. You can test this control for yourself by utilizing a powershell ransomware script which was made by Thomas Rayner: (Heres the link https://thomasrayner.ca/using-powershell-to-simulate-a-ransomware-attack/). The only section you would need to edit would be the directory prompt, to of course your respective directory pathing to the document folder. If you attempt to launch the script, your windows system should return a lot of error messages in the PowerShell prompt. This can be seen also in the controlled folder access control page which allows you to view recent attempts to access a controlled folder. If you wanted to add say a third party text editor to your system all you would have to do is view the folder access control page and simply allow whichever application you want to allow folder access to. 
+
+
+
+
+ 
+
+
+
+
+
+
+
+
+
+
+
+
+
+ 
