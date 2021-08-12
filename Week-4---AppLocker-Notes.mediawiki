@@ -1,0 +1,14 @@
+AppLocker Important Notes:
+
+MAKE SURE THAT APPLICATION IDENTITY SERVICE IS RUNNING PRIOR
+utilize sc command to ensure that the service restarts automatically upon reboot, or just enable it manually after every restart if the command doesnt work. 
+
+Allows the system administrator/admin accounts to enable and configure custom rulesets which dictate what applications are able to be executed/installed etc.
+
+Within AppLocker there are several sub sections, Executable rules, windows installer rules, DLL rules, script rules and packaged app rules. Each of these sections have a pre-set default ruleset, which can be applied by right clicking under each section and manually enabling the default ruleset. 
+
+Be careful with enforcing DLL audit, because it will create a lot of logs which can be seen within Event Viewer, under the AppLocker folder. 
+
+Example pathing rule creation: 
+
+Open the local security policy application and locate the Applocker folder. Under the executable rules section, right click and create a new rule. Leave default parameters except, select pathing when able to. For example lets say you want to deny users from running installers/apps within the downloads folder. (Pathing would look something like C:\Users\*\Downloads\*newly made folder here*\*. Note that the * are important, otherwise your pathing rule will not work. ) Now if you switch to a non administrator account you should be still unable to run the installer if it is outside of that folder, however inside of the folder you should be able to run the program perfectly fine. 
